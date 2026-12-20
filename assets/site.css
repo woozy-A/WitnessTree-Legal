@@ -4,7 +4,7 @@
   --surface: #fffdf8;
   --ink: #1f251f;
   --green: #2e4736;
-  --time: #a66d21;
+  --time: #85551a;
   --line: #dcd6c8;
   --muted: #626760;
 }
@@ -19,6 +19,8 @@ body {
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 main {
@@ -64,8 +66,17 @@ li {
   font-size: 16px;
 }
 
-ul {
+ul,
+ol {
   padding-left: 22px;
+}
+
+li + li {
+  margin-top: 8px;
+}
+
+[id] {
+  scroll-margin-top: 20px;
 }
 
 .meta,
@@ -90,14 +101,50 @@ a {
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 4px 18px;
   margin-top: 18px;
+}
+
+nav a, .card li > a, .card p:not(.note) > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+nav a[aria-current] {
+  color: var(--time);
+  text-decoration-thickness: 2px;
+}
+
+.shortcuts {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.archive-note {
+  border-left: 4px solid var(--time);
+  padding: 8px 16px;
+  background: var(--surface);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
 }
 
 footer {
   margin-top: 48px;
   padding-top: 22px;
   border-top: 1px solid var(--line);
-  color: #6d716b;
+  color: var(--muted);
   font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  main { padding: 28px 0 48px; }
+  header { margin-bottom: 24px; padding-bottom: 16px; }
+  h2 { margin-top: 28px; }
+  .card { padding: 16px; }
+  .card li + li { margin-top: 2px; }
 }
